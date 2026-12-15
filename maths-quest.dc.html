@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/broadsheet-53e8684f-f80b-435a-8d27-b07fb175d261/styles.css">
+<script src="_ds/broadsheet-53e8684f-f80b-435a-8d27-b07fb175d261/_ds_bundle.js"></script>
+<script src="mathbank.js"></script>
+<script src="units.js"></script>
+<style>
+body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); }
+a { color: var(--color-accent-700); } a:hover { color: var(--color-accent-800); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column;">
+  <nav class="nav" style="padding: var(--space-4) var(--space-8); flex-wrap: wrap;">
+    <button onClick="{{ goHome }}" style="all: unset; cursor: pointer; display: flex; align-items: baseline; gap: var(--space-2); margin-right: auto;">
+      <span style="font-family: var(--font-heading); font-weight: 700; font-size: 28px; letter-spacing: -0.01em;">Maths Quest</span>
+      <span style="font-style: italic; font-size: 16px; color: var(--color-accent-2-700); white-space: nowrap;">Cambridge Primary 1–6</span>
+    </button>
+    <sc-if value="{{ hasProfile }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; align-items: center; gap: var(--space-4);">
+        <span style="display: flex; align-items: center; gap: var(--space-1); font-size: 20px; font-weight: 600;">
+          <svg width="24" height="24" viewBox="0 0 24 24"><polygon points="12,2 15,9 22,9 16.5,13.5 18.5,21 12,16.5 5.5,21 7.5,13.5 2,9 9,9" style="fill: var(--color-process-yellow); stroke: var(--color-text); stroke-width: 1.2;"></polygon></svg>
+          {{ stars }}
+        </span>
+        <button class="btn btn-secondary" onClick="{{ goBuild }}" style="font-size: 16px; padding: 8px 16px; white-space: nowrap;">My character</button>
+        <button onClick="{{ goBuild }}" style="all: unset; cursor: pointer; width: 52px; height: 52px; border-radius: 50%; overflow: hidden; background: var(--color-accent-100); display: flex; align-items: flex-end; justify-content: center;">
+          <dc-import name="Avatar" size="{{ 46 }}" skin="{{ look.skin }}" hair="{{ look.hair }}" hair-color="{{ look.hairColor }}" outfit="{{ look.outfit }}" acc="{{ look.acc }}" hint-size="46px,50px"></dc-import>
+        </button>
+      </div>
+    </sc-if>
+  </nav>
+
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+    <main style="padding: var(--space-6) var(--space-8) var(--space-8); max-width: 1180px; display: flex; flex-direction: column; gap: 72px;">
+      <section style="display: flex; align-items: center; gap: var(--space-8); flex-wrap: wrap;">
+        <dc-import name="Avatar" size="{{ 190 }}" skin="{{ look.skin }}" hair="{{ look.hair }}" hair-color="{{ look.hairColor }}" outfit="{{ look.outfit }}" acc="{{ look.acc }}" hint-size="190px,209px"></dc-import>
+        <div style="display: flex; flex-direction: column; gap: var(--space-3); max-width: 560px;">
+          <h1 style="margin: 0; font-family: var(--font-heading); font-size: 64px; line-height: 1; letter-spacing: -0.02em;">Hi, {{ name }}!</h1>
+          <p style="margin: 0; font-size: 22px; line-height: 1.45; text-wrap: pretty;">Pick your stage, then a topic. Every right answer earns a star, and stars unlock new things for your character.</p>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: var(--space-4);">
+        <h2 style="margin: 0; font-family: var(--font-heading); font-size: 32px;">Which stage are you in?</h2>
+        <div style="display: flex; gap: var(--space-3); flex-wrap: wrap;">
+          <sc-for list="{{ stages }}" as="s" hint-placeholder-count="6">
+            <button onClick="{{ s.onClick }}" style="all: unset; cursor: pointer; width: 92px; height: 92px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: {{ s.bg }}; color: {{ s.fg }}; box-shadow: {{ s.shadow }};" style-hover="background: var(--color-accent-200);">
+              <span style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;">Stage</span>
+              <span style="font-family: var(--font-heading); font-size: 40px; font-weight: 700; line-height: 1;">{{ s.n }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: var(--space-4);">
+        <h2 style="margin: 0; font-family: var(--font-heading); font-size: 32px;">Practise a topic</h2>
+        <p style="margin: 0; font-size: 18px; font-style: italic;">Ten questions each time. New questions every go.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-4);">
+          <sc-for list="{{ topics }}" as="t" hint-placeholder-count="9">
+            <button onClick="{{ t.start }}" class="card" style="all: unset; cursor: pointer; display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); border-radius: var(--radius-lg); background: var(--color-surface); min-height: 150px;" style-hover="background: var(--color-accent-100); box-shadow: var(--shadow-md);">
+              <span style="font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-700);">{{ t.strand }}</span>
+              <span style="font-family: var(--font-heading); font-weight: 600; font-size: 26px; line-height: 1.15;">{{ t.name }}</span>
+              <span style="font-size: 17px; flex: 1;">{{ t.blurb }}</span>
+              <span style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);">
+                <span style="font-size: 15px; color: var(--color-neutral-700);">{{ t.bestLabel }}</span>
+                <span style="font-size: 18px; font-weight: 600; color: var(--color-accent-700);">Start →</span>
+              </span>
+            </button>
+          </sc-for>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: var(--space-4);">
+        <h2 style="margin: 0; font-family: var(--font-heading); font-size: 32px;">Unit tests</h2>
+        <div style="display: flex; flex-direction: column; gap: var(--space-3); max-width: 760px;">
+          <sc-for list="{{ tests }}" as="t" hint-placeholder-count="2">
+            <div style="display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; padding: var(--space-3) 0;">
+              <div style="display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 240px;">
+                <span style="font-family: var(--font-heading); font-weight: 600; font-size: 24px;">{{ t.name }}</span>
+                <span style="font-size: 17px; color: var(--color-neutral-700);">{{ t.meta }}</span>
+              </div>
+              <button class="btn" onClick="{{ t.start }}" style="font-size: 18px; padding: 12px 24px; background: var(--color-accent-2); color: var(--color-bg);" style-hover="background: var(--color-accent-2-600);">Take the test</button>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </main>
+  </sc-if>
+
+  <sc-if value="{{ isQuiz }}" hint-placeholder-val="{{ false }}">
+    <main style="padding: var(--space-4) var(--space-8) var(--space-8); max-width: 980px; display: flex; flex-direction: column; gap: var(--space-6);">
+      <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+        <div style="display: flex; align-items: baseline; gap: var(--space-4);">
+          <span style="flex: 1; min-width: 0; font-size: 15px; line-height: 1.4; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-700);">{{ quizTitle }}</span>
+          <span style="font-size: 17px; margin-left: auto; white-space: nowrap;">Question {{ qNum }} of {{ qTotal }}</span>
+          <button class="btn btn-ghost" onClick="{{ goHome }}" style="font-size: 16px;">Stop</button>
+        </div>
+        <div style="height: 10px; background: var(--color-neutral-200); border-radius: 999px; overflow: hidden;">
+          <div style="height: 100%; width: {{ progress }}; background: var(--color-accent); border-radius: 999px; transition: width 0.3s;"></div>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: var(--space-6); align-items: flex-start; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: var(--space-6);">
+          <h1 style="margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 34px; line-height: 1.3; text-wrap: pretty; white-space: pre-wrap;">{{ q.prompt }}</h1>
+
+          <sc-if value="{{ vClock }}" hint-placeholder-val="{{ false }}">
+            <div style="position: relative; width: 220px; height: 220px;">
+            <svg viewBox="0 0 120 120" width="220" height="220" style="position: absolute; inset: 0;">
+              <circle cx="60" cy="60" r="56" style="fill: var(--color-bg); stroke: var(--color-text); stroke-width: 3;"></circle>
+              <line x1="60" y1="60" x2="60" y2="32" transform="{{ hourRot }}" style="stroke: var(--color-text); stroke-width: 5; stroke-linecap: round;"></line>
+              <line x1="60" y1="60" x2="60" y2="15" transform="{{ minRot }}" style="stroke: var(--color-accent); stroke-width: 3; stroke-linecap: round;"></line>
+              <circle cx="60" cy="60" r="4" style="fill: var(--color-text);"></circle>
+            </svg>
+            <sc-for list="{{ clockNums }}" as="c" hint-placeholder-count="12"><span style="position: absolute; left: {{ c.x }}; top: {{ c.y }}; transform: translate(-50%, -50%); font-size: 20px; font-weight: 600;">{{ c.n }}</span></sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ vBar }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; max-width: 520px; height: 64px; border: 3px solid var(--color-text);">
+              <sc-for list="{{ barCells }}" as="b" hint-placeholder-count="6"><div style="flex: 1; background: {{ b.bg }}; border-left: {{ b.edge }};"></div></sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ vShape }}" hint-placeholder-val="{{ false }}">
+            <svg viewBox="0 0 140 140" width="200" height="200"><polygon points="{{ shapePts }}" style="fill: var(--color-accent-200); stroke: var(--color-text); stroke-width: 3; stroke-linejoin: round;"></polygon></svg>
+          </sc-if>
+          <sc-if value="{{ vTiles }}" hint-placeholder-val="{{ false }}">
+            <div style="display: grid; grid-template-columns: repeat(4, 64px); gap: var(--space-2);">
+              <sc-for list="{{ tileItems }}" as="t" hint-placeholder-count="8"><div style="width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700; background: {{ t.bg }}; color: {{ t.fg }}; border: 2px solid var(--color-text);">{{ t.label }}</div></sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ vDots }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <sc-for list="{{ dotRows }}" as="row" hint-placeholder-count="4"><div style="display: flex; gap: 12px;"><sc-for list="{{ row.cells }}" as="c" hint-placeholder-count="8"><div style="width: 22px; height: 22px; border-radius: 50%; background: var(--color-accent-2);"></div></sc-for></div></sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ vTable }}" hint-placeholder-val="{{ false }}">
+            <table class="table" style="max-width: 560px; font-size: 19px;">
+              <thead><tr><sc-for list="{{ tHead }}" as="h" hint-placeholder-count="4"><th style="font-size: 14px;">{{ h }}</th></sc-for></tr></thead>
+              <tbody><sc-for list="{{ tRows }}" as="row" hint-placeholder-count="4"><tr><sc-for list="{{ row.cells }}" as="c" hint-placeholder-count="4"><td>{{ c }}</td></sc-for></tr></sc-for></tbody>
+            </table>
+          </sc-if>
+
+          <sc-if value="{{ isInput }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap;">
+              <input class="input" value="{{ input }}" onChange="{{ onInput }}" onKeyDown="{{ onKey }}" disabled="{{ answered }}" placeholder="Your answer" autoFocus="{{ true }}" style="width: 280px; min-height: 64px; font-size: 30px; padding: 8px 16px; border-radius: var(--radius-lg); background: var(--color-bg); border: 3px solid var(--color-text);"></input>
+              <span style="font-size: 22px;">{{ q.unit }}</span>
+            </div>
+          </sc-if>
+          <sc-if value="{{ isChoice }}" hint-placeholder-val="{{ false }}">
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-3);">
+              <sc-for list="{{ choices }}" as="c" hint-placeholder-count="4">
+                <button onClick="{{ c.onClick }}" style="all: unset; cursor: pointer; padding: var(--space-4); border-radius: var(--radius-lg); font-size: 22px; line-height: 1.3; text-align: left; background: {{ c.bg }}; color: {{ c.fg }}; border: 3px solid {{ c.border }};" style-hover="border-color: var(--color-accent);">{{ c.label }}</button>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <div style="display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; min-height: 64px;">
+            <sc-if value="{{ showCheck }}" hint-placeholder-val="{{ true }}">
+              <button class="btn btn-primary" onClick="{{ check }}" style="font-size: 22px; padding: 14px 36px; border-radius: var(--radius-lg);">Check</button>
+            </sc-if>
+            <sc-if value="{{ answered }}" hint-placeholder-val="{{ false }}">
+              <button class="btn btn-primary" onClick="{{ next }}" style="font-size: 22px; padding: 14px 36px; border-radius: var(--radius-lg);">{{ nextLabel }}</button>
+            </sc-if>
+          </div>
+        </div>
+
+        <div style="width: 220px; display: flex; flex-direction: column; align-items: center; gap: var(--space-3);">
+          <div style="min-height: 96px; padding: var(--space-3) var(--space-4); border-radius: 18px; background: {{ bubbleBg }}; color: {{ bubbleFg }}; font-size: 20px; line-height: 1.35; text-align: center; box-shadow: var(--shadow-sm); display: flex; align-items: center;">{{ bubble }}</div>
+          <dc-import name="Avatar" size="{{ 170 }}" skin="{{ look.skin }}" hair="{{ look.hair }}" hair-color="{{ look.hairColor }}" outfit="{{ look.outfit }}" acc="{{ look.acc }}" hint-size="170px,187px"></dc-import>
+        </div>
+      </div>
+    </main>
+  </sc-if>
+
+  <sc-if value="{{ isResult }}" hint-placeholder-val="{{ false }}">
+    <main style="padding: var(--space-6) var(--space-8) var(--space-8); max-width: 980px; display: flex; flex-direction: column; gap: var(--space-8);">
+      <section style="display: flex; align-items: center; gap: var(--space-8); flex-wrap: wrap;">
+        <dc-import name="Avatar" size="{{ 200 }}" skin="{{ look.skin }}" hair="{{ look.hair }}" hair-color="{{ look.hairColor }}" outfit="{{ look.outfit }}" acc="{{ look.acc }}" hint-size="200px,220px"></dc-import>
+        <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+          <span style="font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-700);">{{ quizTitle }}</span>
+          <h1 style="margin: 0; font-family: var(--font-heading); font-size: 60px; line-height: 1.05;">{{ resultHead }}</h1>
+          <p style="margin: 0; font-size: 26px;">You got <strong>{{ score }}</strong> out of {{ qTotal }} · <span style="color: var(--color-accent-2-700);">+{{ earned }} stars</span></p>
+          <div style="display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-2);">
+            <button class="btn btn-primary" onClick="{{ again }}" style="font-size: 20px; padding: 12px 28px;">Play again</button>
+            <button class="btn btn-secondary" onClick="{{ goHome }}" style="font-size: 20px; padding: 12px 28px;">Back to topics</button>
+          </div>
+        </div>
+      </section>
+      <sc-if value="{{ hasWrong }}" hint-placeholder-val="{{ false }}">
+        <section style="display: flex; flex-direction: column; gap: var(--space-4);">
+          <h2 style="margin: 0; font-family: var(--font-heading); font-size: 30px;">Let's look again</h2>
+          <sc-for list="{{ wrong }}" as="w" hint-placeholder-count="3">
+            <div style="display: flex; flex-direction: column; gap: 6px; max-width: 760px;">
+              <span style="font-size: 20px; line-height: 1.4;">{{ w.prompt }}</span>
+              <span style="font-size: 18px;">You said <em>{{ w.given }}</em>. The answer is <strong style="color: var(--color-accent-700);">{{ w.show }}</strong>.</span>
+            </div>
+          </sc-for>
+        </section>
+      </sc-if>
+    </main>
+  </sc-if>
+
+  <sc-if value="{{ isBuild }}" hint-placeholder-val="{{ false }}">
+    <main style="padding: var(--space-4) var(--space-8) var(--space-8); max-width: 1180px; display: flex; gap: var(--space-8); flex-wrap: wrap; align-items: flex-start;">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-4); position: sticky; top: var(--space-4);">
+        <div style="width: 300px; height: 320px; border-radius: 50% 50% var(--radius-lg) var(--radius-lg); background: var(--color-accent-100); display: flex; align-items: flex-end; justify-content: center; overflow: hidden;">
+          <dc-import name="Avatar" size="{{ 260 }}" skin="{{ look.skin }}" hair="{{ look.hair }}" hair-color="{{ look.hairColor }}" outfit="{{ look.outfit }}" acc="{{ look.acc }}" hint-size="260px,286px"></dc-import>
+        </div>
+        <span style="font-family: var(--font-heading); font-size: 32px; font-weight: 600;">{{ nameShown }}</span>
+      </div>
+      <div style="flex: 1; min-width: 320px; display: flex; flex-direction: column; gap: var(--space-6);">
+        <h1 style="margin: 0; font-family: var(--font-heading); font-size: 52px; line-height: 1.05;">{{ buildTitle }}</h1>
+        <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+          <span style="font-size: 20px; font-weight: 600;">What's your name?</span>
+          <input class="input" value="{{ name }}" onChange="{{ onName }}" placeholder="Type your name" maxLength="{{ 16 }}" style="max-width: 360px; min-height: 56px; font-size: 26px; padding: 8px 16px; background: var(--color-bg); border: 3px solid var(--color-text); border-radius: var(--radius-lg);"></input>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+          <span style="font-size: 20px; font-weight: 600;">Skin</span>
+          <div style="display: flex; gap: var(--space-3); flex-wrap: wrap;"><sc-for list="{{ skins }}" as="o" hint-placeholder-count="5"><button onClick="{{ o.onClick }}" aria-label="skin tone" style="all: unset; cursor: pointer; width: 52px; height: 52px; border-radius: 50%; background: {{ o.val }}; box-shadow: {{ o.ring }};"></button></sc-for></div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+          <span style="font-size: 20px; font-weight: 600;">Hair style</span>
+          <div style="display: flex; gap: var(--space-2); flex-wrap: wrap;"><sc-for list="{{ hairs }}" as="o" hint-placeholder-count="4"><button onClick="{{ o.onClick }}" style="all: unset; cursor: pointer; padding: 10px 22px; font-size: 20px; border-radius: 999px; background: {{ o.bg }}; color: {{ o.fg }};" style-hover="box-shadow: inset 0 0 0 2px var(--color-accent);">{{ o.label }}</button></sc-for></div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+          <span style="font-size: 20px; font-weight: 600;">Hair colour</span>
+          <div style="display: flex; gap: var(--space-3); flex-wrap: wrap;"><sc-for list="{{ hairColors }}" as="o" hint-placeholder-count="6"><button onClick="{{ o.onClick }}" aria-label="hair colour" style="all: unset; cursor: pointer; width: 52px; height: 52px; border-radius: 50%; background: {{ o.val }}; box-shadow: {{ o.ring }};"></button></sc-for></div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+          <span style="font-size: 20px; font-weight: 600;">Outfit</span>
+          <div style="display: flex; gap: var(--space-3); flex-wrap: wrap;"><sc-for list="{{ outfits }}" as="o" hint-placeholder-count="6"><button onClick="{{ o.onClick }}" aria-label="outfit colour" style="all: unset; cursor: pointer; width: 52px; height: 52px; border-radius: 50%; background: {{ o.val }}; box-shadow: {{ o.ring }};"></button></sc-for></div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+          <span style="font-size: 20px; font-weight: 600;">Treasures</span>
+          <span style="font-size: 17px; font-style: italic;">Spend your stars to unlock these. You have {{ stars }} stars.</span>
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-3);">
+            <sc-for list="{{ accs }}" as="o" hint-placeholder-count="7">
+              <button onClick="{{ o.onClick }}" style="all: unset; cursor: pointer; display: flex; flex-direction: column; gap: 4px; padding: var(--space-3); border-radius: var(--radius-lg); background: {{ o.bg }}; color: {{ o.fg }}; opacity: {{ o.op }};" style-hover="box-shadow: inset 0 0 0 2px var(--color-accent);">
+                <span style="font-size: 21px; font-weight: 600;">{{ o.label }}</span>
+                <span style="font-size: 15px;">{{ o.note }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display: flex; gap: var(--space-3); align-items: center;">
+          <button class="btn btn-primary" onClick="{{ saveBuild }}" disabled="{{ noName }}" style="font-size: 22px; padding: 14px 36px; border-radius: var(--radius-lg);">{{ saveLabel }}</button>
+        </div>
+      </div>
+    </main>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const KEY = 'mathsquest-v1';
+const SKINS = ['#fde0c5', '#f1c6a0', '#d9a074', '#a86b45', '#6e4530'];
+const HAIRS = [['short', 'Short'], ['long', 'Long'], ['buns', 'Two buns'], ['curly', 'Curly']];
+const HAIRCOL = ['#2b1d16', '#6b3f22', '#c98a3d', 'var(--color-process-yellow)', 'var(--color-accent-2)', 'var(--color-accent)'];
+const OUTFITS = ['var(--color-accent)', 'var(--color-accent-2)', 'var(--color-process-yellow)', 'var(--color-text)', 'var(--color-accent-300)', 'var(--color-accent-2-300)'];
+const ACCS = [['none', 'Nothing', 0], ['glasses', 'Glasses', 0], ['bow', 'Bow', 5], ['headphones', 'Headphones', 15], ['star', 'Star badge', 25], ['cape', 'Hero cape', 40], ['crown', 'Crown', 60]];
+const DEFAULT = { name: '', look: { skin: '#f1c6a0', hair: 'long', hairColor: '#2b1d16', outfit: 'var(--color-accent)', acc: 'none' }, stars: 0, owned: ['none', 'glasses'], best: {}, stage: 3 };
+
+class Component extends DCLogic {
+  state = (() => {
+    let d = null; try { d = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    d = { ...DEFAULT, ...(d || {}) };
+    return { d, screen: d.name ? 'home' : 'build', draft: d.name, quiz: null };
+  })();
+  componentDidMount() { const ok = () => window.MathBank && window.MathBank.unitsLoaded; if (!ok()) { const t = setInterval(() => { if (ok()) { clearInterval(t); this.forceUpdate(); } }, 100); } }
+  save(patch) { const d = { ...this.state.d, ...patch }; try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} this.setState({ d }); return d; }
+  setLook(k, v) { this.save({ look: { ...this.state.d.look, [k]: v } }); }
+
+  start(kind, id, title) {
+    const MB = window.MathBank; if (!MB) return;
+    const st = this.state.d.stage;
+    let qs;
+    if (kind === 'topic') qs = MB.make(id, st, 10);
+    else if (kind === 'check') qs = MB.checkpoint(st);
+    else qs = MB.TESTS[st].find(t => t.id === id).fn();
+    this.setState({ screen: 'quiz', quiz: { kind, id, title, qs, i: 0, input: '', sel: [], status: null, score: 0, earned: 0, wrong: [] } });
+    window.scrollTo(0, 0);
+  }
+  check(choice) {
+    const z = this.state.quiz; if (!z || z.status) return;
+    const q = z.qs[z.i];
+    const val = q.type === 'input' ? z.input : q.type === 'multi' ? z.sel : choice;
+    if (q.type === 'input' && !String(val).trim()) return;
+    if (q.type === 'multi' && !val.length) return;
+    const ok = window.MathBank.check(q, val);
+    const given = Array.isArray(val) ? val.join(', ') : String(val);
+    if (ok) this.save({ stars: this.state.d.stars + 1 });
+    this.setState({ quiz: { ...z, sel: q.type === 'choice' ? [choice] : z.sel, status: ok ? 'right' : 'wrong', score: z.score + (ok ? 1 : 0), earned: z.earned + (ok ? 1 : 0), wrong: ok ? z.wrong : [...z.wrong, { prompt: q.prompt, given, show: q.show }] } });
+  }
+  next() {
+    const z = this.state.quiz;
+    if (z.i + 1 < z.qs.length) return this.setState({ quiz: { ...z, i: z.i + 1, input: '', sel: [], status: null } });
+    const d = this.state.d;
+    const bonus = z.score === z.qs.length ? 5 : 0;
+    const key = `${d.stage}-${z.kind}-${z.id}`;
+    const best = { ...d.best, [key]: Math.max(d.best[key] || 0, z.score) };
+    this.save({ stars: d.stars + bonus, best });
+    this.setState({ screen: 'result', quiz: { ...z, earned: z.earned + bonus } });
+    window.scrollTo(0, 0);
+  }
+
+  renderVals() {
+    const { d, screen, quiz: z } = this.state;
+    const MB = window.MathBank;
+    const st = d.stage;
+    const v = {
+      hasProfile: !!d.name, stars: d.stars, look: d.look, name: d.name,
+      isHome: screen === 'home', isQuiz: screen === 'quiz' && !!z, isResult: screen === 'result' && !!z, isBuild: screen === 'build',
+      goHome: () => d.name && this.setState({ screen: 'home', quiz: null }),
+      goBuild: () => this.setState({ screen: 'build', draft: d.name }),
+    };
+    v.stages = [1, 2, 3, 4, 5, 6].map(n => ({ n, onClick: () => this.save({ stage: n }), bg: n === st ? 'var(--color-accent)' : 'var(--color-surface)', fg: n === st ? 'var(--color-bg)' : 'var(--color-text)', shadow: n === st ? 'var(--shadow-md)' : 'none' }));
+    v.topics = (MB ? MB.TOPICS : []).map(t => { const b = d.best[`${st}-topic-${t.id}`]; return { ...t, bestLabel: b == null ? 'Not tried yet' : `Best: ${b} / 10`, start: () => this.start('topic', t.id, `Stage ${st} · ${t.name}`) }; });
+    const ck = d.best[`${st}-check-mix`];
+    v.tests = [{ name: `Stage ${st} checkpoint`, meta: `18 mixed questions from every topic${ck != null ? ` · Best: ${ck} / 18` : ''}`, start: () => this.start('check', 'mix', `Stage ${st} checkpoint`) }]
+      .concat(((MB && MB.TESTS[st]) || []).map(t => { const b = d.best[`${st}-test-${t.id}`]; const n = t.count || (t.count = t.fn().length); return { name: t.name, meta: `${n} questions${t.src ? ' · ' + t.src : ''}${b != null ? ` · Best: ${b} / ${n}` : ''}`, start: () => this.start('test', t.id, t.name) }; }));
+
+    if (z) {
+      const q = z.qs[z.i] || {}; const vis = q.visual || {};
+      Object.assign(v, {
+        q: { ...q, unit: q.unit || '' }, quizTitle: z.title, qNum: z.i + 1, qTotal: z.qs.length,
+        progress: `${((z.i + (z.status ? 1 : 0)) / z.qs.length) * 100}%`,
+        isInput: q.type === 'input', isChoice: q.type === 'choice' || q.type === 'multi',
+        answered: !!z.status, showCheck: !z.status && q.type !== 'choice',
+        input: z.input,
+        onInput: e => this.setState({ quiz: { ...this.state.quiz, input: e.target.value } }),
+        onKey: e => { if (e.key === 'Enter') { this.state.quiz.status ? this.next() : this.check(); } },
+        check: () => this.check(), next: () => this.next(),
+        nextLabel: z.i + 1 < z.qs.length ? 'Next question →' : 'See my score',
+        score: z.score, earned: z.earned,
+        resultHead: z.score === z.qs.length ? 'Perfect score!' : z.score / z.qs.length >= 0.7 ? 'Great work!' : z.score / z.qs.length >= 0.4 ? 'Good try!' : 'Keep practising!',
+        wrong: z.wrong, hasWrong: z.wrong.length > 0,
+        again: () => this.start(z.kind, z.id, z.title),
+        bubble: z.status === 'right' ? 'Brilliant! +1 star' : z.status === 'wrong' ? `Not quite. The answer is ${q.show}.` : z.i === 0 ? "Let's go! Take your time." : 'You can do it!',
+        bubbleBg: z.status === 'right' ? 'var(--color-accent-100)' : z.status === 'wrong' ? 'var(--color-accent-2-100)' : 'var(--color-surface)',
+        bubbleFg: z.status === 'right' ? 'var(--color-accent-800)' : z.status === 'wrong' ? 'var(--color-accent-2-800)' : 'var(--color-text)',
+      });
+      v.choices = (q.choices || []).map(c => {
+        const picked = z.sel.includes(c);
+        const isAns = q.type === 'multi' ? q.answer.includes(c) : c === q.answer;
+        let bg = 'var(--color-surface)', fg = 'var(--color-text)', border = 'transparent';
+        if (picked) { bg = 'var(--color-accent-100)'; border = 'var(--color-accent)'; }
+        if (z.status && isAns) { bg = 'var(--color-accent)'; fg = 'var(--color-bg)'; border = 'var(--color-accent)'; }
+        else if (z.status && picked) { bg = 'var(--color-accent-2-100)'; fg = 'var(--color-accent-2-800)'; border = 'var(--color-accent-2)'; }
+        return { label: c, bg, fg, border, onClick: () => {
+          if (this.state.quiz.status) return;
+          if (q.type === 'multi') { const s = this.state.quiz.sel; this.setState({ quiz: { ...this.state.quiz, sel: s.includes(c) ? s.filter(x => x !== c) : [...s, c] } }); }
+          else this.check(c);
+        } };
+      });
+      v.vClock = vis.type === 'clock'; v.vBar = vis.type === 'bar'; v.vShape = vis.type === 'shape'; v.vTiles = vis.type === 'tiles'; v.vDots = vis.type === 'dots'; v.vTable = vis.type === 'table';
+      if (v.vClock) { v.hourRot = `rotate(${(vis.h % 12) * 30 + vis.m * 0.5} 60 60)`; v.minRot = `rotate(${vis.m * 6} 60 60)`; v.clockNums = [...Array(12)].map((_, i) => { const a = (i + 1) * Math.PI / 6; return { n: i + 1, x: ((60 + 44 * Math.sin(a)) / 120 * 100).toFixed(1) + '%', y: ((60 - 44 * Math.cos(a)) / 120 * 100).toFixed(1) + '%' }; }); }
+      if (v.vBar) v.barCells = [...Array(vis.n)].map((_, i) => ({ bg: i < vis.k ? 'var(--color-accent-2)' : 'var(--color-bg)', edge: i ? '3px solid var(--color-text)' : 'none' }));
+      if (v.vShape) v.shapePts = vis.pts ? vis.pts.split(' ').map(p => p.split(',').map(Number)).map(([x, y]) => `${x},${y + 30}`).join(' ') : [...Array(vis.sides)].map((_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / vis.sides; return `${(70 + 58 * Math.cos(a)).toFixed(1)},${(74 + 58 * Math.sin(a)).toFixed(1)}`; }).join(' ');
+      if (v.vTiles) v.tileItems = vis.items.map(t => ({ label: t.label, bg: t.tone === 'r' ? 'var(--color-accent-2)' : t.tone === 'y' ? 'var(--color-process-yellow)' : 'var(--color-accent-100)', fg: t.tone === 'r' ? 'var(--color-bg)' : 'var(--color-text)' }));
+      if (v.vDots) v.dotRows = [...Array(vis.rows)].map(() => ({ cells: [...Array(vis.cols)].map((_, i) => i) }));
+      if (v.vTable) { v.tHead = vis.head; v.tRows = vis.rows.map(r => ({ cells: r })); }
+    }
+
+    const ring = on => on ? '0 0 0 3px var(--color-bg), 0 0 0 6px var(--color-accent)' : 'inset 0 0 0 1px var(--color-divider)';
+    const L = d.look;
+    Object.assign(v, {
+      buildTitle: d.name ? 'Dress up your character' : 'Make your character',
+      nameShown: this.state.draft || 'Your name',
+      onName: e => this.setState({ draft: e.target.value }),
+      noName: !(this.state.draft || '').trim(),
+      saveLabel: d.name ? 'Save and go back' : "Let's start!",
+      saveBuild: () => { const n = (this.state.draft || '').trim(); if (!n) return; this.save({ name: n }); this.setState({ screen: 'home' }); },
+      skins: SKINS.map(val => ({ val, ring: ring(L.skin === val), onClick: () => this.setLook('skin', val) })),
+      hairColors: HAIRCOL.map(val => ({ val, ring: ring(L.hairColor === val), onClick: () => this.setLook('hairColor', val) })),
+      outfits: OUTFITS.map(val => ({ val, ring: ring(L.outfit === val), onClick: () => this.setLook('outfit', val) })),
+      hairs: HAIRS.map(([id, label]) => ({ label, bg: L.hair === id ? 'var(--color-accent)' : 'var(--color-surface)', fg: L.hair === id ? 'var(--color-bg)' : 'var(--color-text)', onClick: () => this.setLook('hair', id) })),
+      accs: ACCS.map(([id, label, cost]) => {
+        const owned = d.owned.includes(id), on = L.acc === id, afford = d.stars >= cost;
+        return {
+          label, op: owned || afford ? 1 : 0.55,
+          note: on ? 'Wearing' : owned ? 'Tap to wear' : afford ? `Unlock for ${cost} stars` : `Needs ${cost} stars`,
+          bg: on ? 'var(--color-accent)' : owned ? 'var(--color-surface)' : 'var(--color-accent-2-100)',
+          fg: on ? 'var(--color-bg)' : owned ? 'var(--color-text)' : 'var(--color-accent-2-800)',
+          onClick: () => {
+            const dd = this.state.d;
+            if (dd.owned.includes(id)) return this.setLook('acc', id);
+            if (dd.stars < cost) return;
+            this.save({ stars: dd.stars - cost, owned: [...dd.owned, id], look: { ...dd.look, acc: id } });
+          },
+        };
+      }),
+    });
+    return v;
+  }
+}
+</script>
+</body>
+</html>
