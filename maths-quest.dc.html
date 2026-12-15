@@ -220,7 +220,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--color-accen
         <h1 style="margin: 0; font-family: var(--font-heading); font-size: 52px; line-height: 1.05;">{{ buildTitle }}</h1>
         <div style="display: flex; flex-direction: column; gap: var(--space-2);">
           <span style="font-size: 20px; font-weight: 600;">What's your name?</span>
-          <input class="input" value="{{ name }}" onChange="{{ onName }}" placeholder="Type your name" maxLength="{{ 16 }}" style="max-width: 360px; min-height: 56px; font-size: 26px; padding: 8px 16px; background: var(--color-bg); border: 3px solid var(--color-text); border-radius: var(--radius-lg);"></input>
+          <input class="input" value="{{ draftName }}" onChange="{{ onName }}" placeholder="Type your name" maxLength="{{ 16 }}" style="max-width: 360px; min-height: 56px; font-size: 26px; padding: 8px 16px; background: var(--color-bg); border: 3px solid var(--color-text); border-radius: var(--radius-lg);"></input>
         </div>
         <div style="display: flex; flex-direction: column; gap: var(--space-2);">
           <span style="font-size: 20px; font-weight: 600;">Skin</span>
@@ -373,6 +373,7 @@ class Component extends DCLogic {
     Object.assign(v, {
       buildTitle: d.name ? 'Dress up your character' : 'Make your character',
       nameShown: this.state.draft || 'Your name',
+      draftName: this.state.draft || '',
       onName: e => this.setState({ draft: e.target.value }),
       noName: !(this.state.draft || '').trim(),
       saveLabel: d.name ? 'Save and go back' : "Let's start!",

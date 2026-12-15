@@ -1,7 +1,7 @@
 // Unit tests built from the "Check your progress" pages of the uploaded Cambridge Primary Learner's Books.
 (function init() {
 if (!window.MathBank) return setTimeout(init, 50);
-const { num, txt, ch, clock, bar, shape, table } = window.MathBank.h;
+const { num, txt, ch, clock, bar, shape, table, dots } = window.MathBank.h;
 const TF = (p, isTrue) => ch(p, isTrue ? 'True' : 'False', [isTrue ? 'False' : 'True'], { keepOrder: true });
 const YN = (p, yes, why) => ch(p, yes ? `Yes${why ? ' — ' + why : ''}` : `No${why ? ' — ' + why : ''}`, [yes ? 'No' : 'Yes'], { keepOrder: false });
 const T = txt;
@@ -456,5 +456,197 @@ U(5, [
     T('(2, 3) is translated 3 squares right and 2 squares up. Where is it now?', '(5,5)', { kind: 'coord' }),
   ]],
 ]);
+// ---------- Stage 6 ----------
+U(6, [
+  [1, 'The number system', () => [
+    num('87.655 = 80 + 7 + 0.6 + ☐ + 0.005', 0.05),
+    num('Write as a decimal: 90 + 7 + 3/10 + 1/100 + 4/1000', 97.314),
+    num('How many times bigger is the value of the 6 in 64.53 than the value of the 6 in 0.367?', 1000),
+    num('Round 3.08 to the nearest tenth.', 3.1), num('Round 9.55 to the nearest whole number.', 10),
+    num('☐ × 0.9 = 9', 10), num('705 ÷ ☐ = 7.05', 100), num('☐ × 0.16 = 160', 1000), num('34 ÷ 1000 = ☐', 0.034),
+    num('Ingrid ran 100 m in 13.9 seconds, rounded to 1 decimal place. Her time was measured to 2 decimal places. What is the slowest time she could have run?', 13.94, { unit: 'seconds' }),
+  ]],
+  [2, 'Numbers and sequences', () => [
+    num('Hassan counts in steps of 0.4 starting at 1: 1, 1.4, 1.8, … What is the tenth number?', 4.6),
+    ch('Position 1 → 7, position 2 → 14, position 3 → 21, position 4 → 28. What is the position-to-term rule?', 'multiply the position by 7', ['add 7 to the position', 'multiply the position by 2', 'add 6 to the position']),
+    num('What is the 10th term of 7, 14, 21, …?', 70),
+    ch('Which two expressions are equal to 7²?', '7 × 7 and 7 + 7 + 7 + 7 + 7 + 7 + 7', ['7 × 7 and 7 + 7', '7 × 2 and 2 × 2 × 2 × 2 × 2 × 2 × 2', '7 + 7 and 7 × 2']),
+    num('Mia thinks of an even number less than 50. It is a common multiple of 3 and 7. What is it?', 42),
+    num("Tim's age is a cube number. It is double one square number and half a different square number. How old is Tim?", 8),
+  ]],
+  [3, 'Averages', () => [
+    num('4, 7, 5, 4, 10. What is the mode?', 4), num('4, 7, 5, 4, 10. What is the median?', 5), num('4, 7, 5, 4, 10. What is the mean?', 6), num('4, 7, 5, 4, 10. What is the range?', 6),
+    num('7, 3, 13, 1, 7, 5. What is the median?', 6), num('7, 3, 13, 1, 7, 5. What is the range?', 12),
+    num('21, 29, 31, 40, 29, 30. What is the median?', 29.5), num('21, 29, 31, 40, 29, 30. What is the mean?', 30),
+    num('6, 9, 12, 15, 11, 14, 11, 6. What is the mean?', 10.5),
+    num('Charity buckets: $34, $0, $42, $51, $0, $263, $37. What is the median?', 37, { unit: '$' }),
+    num('Same buckets. What is the mean?', 61, { unit: '$' }),
+    ch('Which average best describes the buckets, and why?', 'the median — the $0s and $263 are unusual values', ['the mode — $0 appears most', 'the mean — it uses every value']),
+  ]],
+  [4, 'Addition and subtraction (1)', () => [
+    num('It is −10 °C in Moscow. The temperature rises by 5 °C. What is the new temperature?', -5, { unit: '°C' }),
+    num('Tallinn is −1 °C and Moscow is −10 °C. What is the difference in temperature?', 9, { unit: '°C' }),
+    num('Buenos Aires is 29 °C and Oslo is −5 °C. What is the difference?', 34, { unit: '°C' }),
+    num('Strips m, n and n are end to end. m + n + n = 17 and m + n = 10. What is n?', 7),
+    num('Same strips. What is m?', 3),
+  ]],
+  [5, '2D shapes', () => [
+    num('How many equal sides does a square have?', 4, { visual: shape(4) }),
+    num('How many pairs of parallel sides does a parallelogram have?', 2),
+    num('The diagonals of a kite meet at ☐°', 90),
+    num('How many pairs of equal sides does an isosceles trapezium have?', 1),
+    num('How many lines of symmetry does a rectangle have?', 2),
+    num('How many pairs of equal angles does a rhombus have?', 2),
+    num('A circle has radius 2.5 cm. What is its diameter?', 5, { unit: 'cm' }),
+    ch('The distance all the way around a circle is the…', 'circumference', ['radius', 'diameter', 'centre']),
+  ]],
+  [6, 'Fractions and percentages', () => [
+    ch('Which is bigger: 3/4 of 40 or 4/3 of 24?', '4/3 of 24 (32 is more than 30)', ['3/4 of 40 (30 is more than 32)', 'They are equal']),
+    T('Write 24/32 in its simplest form.', '3/4', { kind: 'simplest' }),
+    ch('Order from smallest: 66%, 3/5, 0.42, 55%, 9/20', '0.42, 9/20, 55%, 3/5, 66%', ['9/20, 0.42, 55%, 66%, 3/5', '0.42, 55%, 9/20, 3/5, 66%', '3/5, 0.42, 9/20, 55%, 66%']),
+    num('There are 20 big cats in a park. 40% are tigers. How many tigers?', 8),
+    num('3/10 of the 20 big cats are lions. How many lions?', 6),
+    num('What percentage is 3/10?', 30, { unit: '%' }),
+  ]],
+  [7, 'Exploring measures', () => [
+    num('A right-angled triangle has base 6 cm and height 4 cm. What is its area?', 12, { unit: 'cm²' }),
+    num('A rectangle is 9 cm by 5 cm. It is cut in half along a diagonal. What is the area of one triangle?', 22.5, { unit: 'cm²' }),
+    num('A triangle of grass has base 8 m and height 5 m. What area must be covered?', 20, { unit: 'm²' }),
+    ch('Seed bags cover 10 m², 17 m², 20 m² or 35 m². Which is the smallest bag for 20 m²?', '20 m²', ['17 m²', '35 m²', '10 m²']),
+  ]],
+  [8, 'Addition and subtraction (2)', () => [
+    T('13/4 + 7/3 = ☐ (as a fraction)', '67/12', { kind: 'frac' }),
+    num('What is the total of 4.79 and 5.306?', 10.096),
+    num('What is the difference between 4.79 and 7.428?', 2.638),
+    T('What is the difference between 5/3 and 9/8?', '13/24', { kind: 'frac' }),
+    T('2/5 of a spice mix is ginger and 1/6 is garlic. The rest is chilli. What fraction is chilli?', '13/30', { kind: 'frac' }),
+  ]],
+  [9, 'Probability', () => [
+    num('A spinner is numbered 1 to 8. The chance of landing on 8 is ☐ out of 8.', 1),
+    T('Same spinner. Probability of a number greater than 7?', '1/8', { kind: 'frac' }),
+    T('Probability of a number less than 3?', '1/4', { kind: 'frac' }),
+    num('Probability of an even number, as a percentage?', 50, { unit: '%' }),
+    ch('Event 1: lands on 5. Event 2: lands on a number less than 6. Event 3: lands on a multiple of 3. Which two events are mutually exclusive?', 'Events 1 and 3', ['Events 1 and 2', 'Events 2 and 3']),
+  ]],
+  [10, 'Multiplication and division (1)', () => [
+    num('3459 × 8 = ☐', 27672), num('7846 × 30 = ☐', 235380), num('7542 × 34 = ☐', 256428),
+    num('539 ÷ 7 = ☐', 77), num('648 ÷ 12 = ☐', 54), num('969 ÷ 51 = ☐', 19),
+    ch('An even number that is divisible by 3 is also divisible by 6. This is…', 'always true', ['sometimes true', 'never true']),
+    ch('Jamila checks 117 ÷ 9 = 14 using the inverse. What does she find?', 'It is wrong: 9 × 14 = 126, so 117 ÷ 9 = 13', ['It is correct: 9 × 14 = 117', 'It is wrong: the answer is 15']),
+    ch('Vijay says 2345 × 4 = 9280. Kofi says 9380. Who is correct?', 'Kofi', ['Vijay', 'Neither']),
+    num('A chef has 15 boxes of 16 apples. Each pie uses 3 apples. How many pies?', 80, { unit: 'pies' }),
+  ]],
+  [11, '3D shapes', () => [
+    num('How many faces does a square-based pyramid have?', 5),
+    num('How many faces of a square-based pyramid are triangles?', 4),
+    ch('The surface area of a 3D shape is the total area of all its…', 'faces', ['edges', 'vertices']),
+    num('A jug has a capacity of 600 ml. It holds 350 ml of water. How much more water fills it?', 250, { unit: 'ml' }),
+  ]],
+  [12, 'Ratio and proportion', () => [
+    T('Write 9 : 12 in its simplest form.', '3:4'), T('Write 7 : 21 in its simplest form.', '1:3'), T('Write 3 : 15 in its simplest form.', '1:5'), T('Write 24 : 6 in its simplest form.', '4:1'),
+    num('There are 2 boys for every 3 girls. There are 12 girls. How many boys?', 8),
+    num('2 boys for every 3 girls. There are 12 boys. How many girls?', 18),
+    num('A smoothie recipe for 2 uses 2 mangoes and 250 ml yogurt. How many ml of yogurt for 4 smoothies?', 500, { unit: 'ml' }),
+    num('The recipe for 2 uses 1/2 litre of apple juice. How many litres for 4 smoothies?', 1, { unit: 'litres' }),
+  ]],
+  [13, 'Angles', () => [
+    num('A triangle has angles of 75° and 30°. What is the third angle?', 75, { unit: '°' }),
+    num('A right-angled triangle has another angle of 35°. What is the third angle?', 55, { unit: '°' }),
+    num('An isosceles triangle has a top angle of 120°. What is each of the other two angles?', 30, { unit: '°' }),
+    ch('An angle of 315° is…', 'reflex', ['obtuse', 'acute', 'a right angle']),
+    ch('An angle of 175° is…', 'obtuse', ['reflex', 'acute', 'a straight line']),
+  ]],
+  [14, 'Multiplication and division (2)', () => [
+    T('3 × 4/5 = ☐', '12/5', { kind: 'frac' }), T('5/6 × 7 = ☐', '35/6', { kind: 'frac' }), num('9 × 2/3 = ☐', 6),
+    T('2/3 ÷ 5 = ☐', '2/15', { kind: 'frac' }), T('2/5 ÷ 3 = ☐', '2/15', { kind: 'frac' }),
+    num('A call costs $0.35 a minute. How much is a 15-minute call?', 5.25, { unit: '$' }),
+    ch('Which is the odd one out?', '8.6 ÷ 5', ['36.75 ÷ 21', '10.5 ÷ 6', '19.25 ÷ 11']),
+    num('Multiply each of 6, 8, 10 by each of 7/8, 3/4, 5/8. What is the smallest answer (as a decimal)?', 3.75),
+    num('Same numbers. What is the largest answer (as a decimal)?', 8.75),
+  ]],
+  [15, 'Data', () => {
+    const t = table(['Temperature (°C)', '12', '15', '19', '24', '27', '29'], [['Visitors', '6', '7', '15', '28', '30', '26']]);
+    return [
+      num('How many visitors came when it was 24 °C?', 28, { visual: t }),
+      num('What is the highest number of visitors?', 30, { visual: t }),
+      ch('As the temperature goes up, the number of visitors usually…', 'goes up', ['goes down', 'stays the same'], { visual: t }),
+      num('20 people chose a favourite film. 5 chose comedy. What percentage is that?', 25, { unit: '%' }),
+      ch('Which graph best shows if two sets of data are related?', 'a scatter graph', ['a pie chart', 'a pictogram', 'a tally chart']),
+    ];
+  }],
+  [16, 'The laws of arithmetic', () => [
+    num('10 × 10 = ☐ ÷ (10 + 10)', 2000),
+    num('3 × 4 + 6 = ☐', 18), num('7 + 11 − 6 = ☐', 12), num('14 ÷ 7 + 13 = ☐', 15),
+    num('(2 + 3) − (4 − 1) = ☐', 2), num('(14 − 6) × (3 + 1) = ☐', 32), num('27 ÷ 9 × 4 = ☐', 12),
+    ch('3 × (4 + 5) ☐ 3 × 4 + 5', '>', ['<', '=']), ch('(8 + 6) ÷ 2 ☐ 8 + 6 ÷ 2', '<', ['>', '=']),
+    ch('Where do the brackets go to make 50?', '(4 + 5 + 1) × 5', ['4 + (5 + 1) × 5', '4 + 5 + (1 × 5)']),
+  ]],
+  [17, 'Transformation', () => [
+    T('E (−1, 1), F (−1, −2) and G (4, 1) are three corners of a rectangle. What is the fourth corner H? (like (1,2))', '(4,-2)', { kind: 'coord' }),
+    T('The point (2, −1) is translated 5 squares left and 4 squares up. Where is it now?', '(-3,3)', { kind: 'coord' }),
+    T('The point (3, 2) is reflected in the y-axis. Where is it now?', '(-3,2)', { kind: 'coord' }),
+    T('The point (−4, 5) is reflected in the x-axis. Where is it now?', '(-4,-5)', { kind: 'coord' }),
+  ]],
+]);
+
+// ---------- Stage 2: extra practice tests (original questions, written to the Stage 2 curriculum) ----------
+[
+  ['pv', 'Numbers to 100', () => [
+    num('How many tens are in 47?', 4), num('What is the value of the 6 in 63?', 60), num('Write 50 + 8 as a number.', 58),
+    num('What is 10 more than 46?', 56), num('What is 10 less than 83?', 73), num('What is 1 more than 99?', 100),
+    ch('Order from smallest: 45, 54, 40, 50', '40, 45, 50, 54', ['45, 40, 54, 50', '54, 50, 45, 40', '40, 50, 45, 54']),
+    T('Count in tens from 13: 13, 23, 33, ☐, ☐', '43, 53', { kind: 'list' }),
+    num('Round 38 to the nearest 10.', 40), num('Round 61 to the nearest 10.', 60),
+  ]],
+  ['oe', 'Odd, even and counting patterns', () => [
+    ch('Is 14 odd or even?', 'even', ['odd'], { keepOrder: true }), ch('Is 27 odd or even?', 'odd', ['even'], { keepOrder: true }),
+    num('What is the next even number after 38?', 40), ch('Which number is odd?', '35', ['42', '18', '60']),
+    ch('Odd + odd is always…', 'even', ['odd'], { keepOrder: true }),
+    T('Count back in 2s: 20, 18, 16, ☐, ☐', '14, 12', { kind: 'list' }),
+    num('What comes next? 5, 10, 15, 20, ☐', 25), num('What comes next? 30, 40, 50, ☐', 60),
+  ]],
+  ['md', 'Multiplication and division', () => [
+    num('2 × 6 = ☐', 12), num('5 × 4 = ☐', 20), num('10 × 7 = ☐', 70), num('3 groups of 5 make ☐', 15),
+    num('An array has 4 rows of 2 dots. How many dots?', 8, { visual: dots(4, 2) }),
+    num('Share 12 sweets equally between 2 children. How many each?', 6), num('20 ÷ 5 = ☐', 4), num('30 ÷ 10 = ☐', 3),
+    num('Double 8 = ☐', 16), num('Half of 18 = ☐', 9),
+  ]],
+  ['fr', 'Halves and quarters', () => [
+    ch('A pizza is cut into 4 equal parts. Each part is…', 'one quarter', ['one half', 'one third']),
+    num('1/2 of 10 = ☐', 5), num('1/4 of 8 = ☐', 2), num('3/4 of 8 = ☐', 6), num('1/2 of 16 = ☐', 8),
+    ch('Which fraction is the same as 2/4?', '1/2', ['1/4', '3/4']),
+    ch('A shape is cut into 2 parts that are not the same size. Is each part a half?', 'No — halves must be equal', ['Yes — there are 2 parts']),
+  ]],
+  ['sh', '2D and 3D shapes', () => [
+    num('How many sides does a triangle have?', 3, { visual: shape(3) }), num('How many vertices (corners) does a rectangle have?', 4),
+    ch('Which shape has 5 sides?', 'pentagon', ['hexagon', 'octagon', 'square']), num('How many sides does a hexagon have?', 6, { visual: shape(6) }),
+    ch('A ball is shaped like a…', 'sphere', ['cube', 'cylinder', 'cone']), num('How many faces does a cube have?', 6),
+    ch('A tin of beans is shaped like a…', 'cylinder', ['sphere', 'cube', 'pyramid']),
+    ch('Which 3D shape can roll and can also be stacked?', 'cylinder', ['sphere', 'cube', 'pyramid']),
+  ]],
+  ['ln', 'Length', () => [
+    num('A pencil is 15 cm. A crayon is 9 cm. How much longer is the pencil?', 6, { unit: 'cm' }),
+    num('Two ribbons, 12 cm and 7 cm, are put end to end. How long are they together?', 19, { unit: 'cm' }),
+    num('How many centimetres are in 1 metre?', 100),
+    ch('Which unit would you use to measure a playground?', 'metres', ['centimetres', 'kilograms', 'litres']),
+    ch('Which unit would you use to measure a book?', 'centimetres', ['metres', 'kilograms', 'litres']),
+    ch('Which is the longest?', '1 m', ['80 cm', '50 cm', '95 cm']),
+  ]],
+  ['mo', 'Money', () => [
+    num('How many cents are in $1?', 100), num('You have a 20-cent coin and a 10-cent coin. How many cents altogether?', 30, { unit: 'cents' }),
+    num('An apple costs 35 cents. You pay 50 cents. How much change?', 15, { unit: 'cents' }),
+    num('How many 10-cent coins make $1?', 10), num('3 stickers cost 5 cents each. How much altogether?', 15, { unit: 'cents' }),
+  ]],
+  ['st', 'Tables and charts', () => {
+    const t = table(['Fruit', 'Apple', 'Banana', 'Mango', 'Orange'], [['Votes', '6', '4', '9', '3']]);
+    return [
+      ch('Which fruit got the most votes?', 'Mango', ['Apple', 'Banana', 'Orange'], { visual: t }),
+      num('How many children voted for banana?', 4, { visual: t }),
+      num('How many more votes did mango get than apple?', 3, { visual: t }),
+      num('How many children voted altogether?', 22, { visual: t }),
+      ch('Which fruit got the fewest votes?', 'Orange', ['Banana', 'Apple', 'Mango'], { visual: t }),
+    ];
+  }],
+].forEach(([id, name, fn]) => S2.push({ id: 'u2-' + id, name, src: 'Stage 2 curriculum', fn }));
 window.MathBank.unitsLoaded = true;
 })();
